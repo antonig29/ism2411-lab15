@@ -1,9 +1,27 @@
+#Reflection
+
+#1) Q1, Q2, and Q4 are clear. Q3 is hard to read
+# because one $59,994 order squishes the bars so I would limit the x-axis.
+
+#2) Q1: South drove $655,449.95 in revenue 
+# Q2: November drove $241,037.55 in revenue which is 41.5% above the average month.
+# Q3: The mean order ($440.97) 
+
+
+#3) The hardest parts were the matplotlib crash and the Q3 outlier.
+
+
+
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
 df = pd.read_csv("data/clean_sales.csv")
 
-#Exercise 1:Q1 revenue by region
+# ==========================================
+# Q1: Revenue by region
+# Question: Which region brings in the most revenue?
+# ==========================================
 
 totals = df.groupby("region")["revenue"].sum().reset_index()
 totals = totals.sort_values("revenue", ascending=False)
@@ -21,7 +39,12 @@ print("Top region:", top["region"], "with $", round(top["revenue"], 2))
 #The top region is south with $655449.95 in revenue
 
 
-#Exercise 2:Q2 monthly revenue trend
+
+
+# ==========================================
+# Q2: Monthly revenue trend
+# Question: In which month is revenue highest and how does it compare to average?
+# ==========================================
 
 df["order_date"] = pd.to_datetime(df["order_date"])
 df["month"] = df["order_date"].dt.month
@@ -44,7 +67,10 @@ print("Percent above average:", round(percent_above, 1))
 # Peak month is november which is the 11th month and its 41.5% above the average.
 
 
-#Exercise 3: Q3 order size distribution
+# ==========================================
+# Q3: Order size distribution
+# Question: What does a typical order look like 
+# ==========================================
 
 
 plt.hist(df["revenue"], bins=20, color="orange", edgecolor="black")
@@ -60,9 +86,11 @@ print("Mean:", round(df["revenue"].mean(), 2))
 # The distribution is all to the left which means analyst should use the median and not the mean because a few oders can inflate the mean
 
 
-#Exercise 4: Q4 your own business question
+# ==========================================
+# Q4: Revenue by product category
+# Question: Which product categories drive the most revenue?
+# ==========================================
 
-#Which product categories bring in the most revenue?
 
 #Bar chart because im comparing totals across categories
 
@@ -80,7 +108,10 @@ plt.close()
 
 
 
-#Exercise 5: Seaborn version
+# ==========================================
+# Q5: Seaborn version of Q1
+# Question: Does Seaborn change how the region revenue chart looks?
+# ==========================================
 import seaborn as sns
 
 plt.figure()
@@ -92,3 +123,17 @@ plt.savefig("charts/q5_seaborn.png")
 plt.close()
 
 #Difference: Seaborns bars are a slightly darker blue, and I didn't have to set a color.
+
+
+#Exercise 6: Multiple aggregations
+
+summary = df.groupby("region")["revenue"].agg(["sum", "count"]).reset_index()
+summary.columns = ["region", "total_revenue", "order_count"]
+summary["avg_order_value"] = summary["total_revenue"] / summary["order_count"]
+print(summary)
+
+# South has the most orders and West has the highest average order value
+
+
+#Exercise 7: Notebook tidy up
+
