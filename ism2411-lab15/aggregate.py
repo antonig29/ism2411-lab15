@@ -59,3 +59,36 @@ print("Mean:", round(df["revenue"].mean(), 2))
 
 # The distribution is all to the left which means analyst should use the median and not the mean because a few oders can inflate the mean
 
+
+#Exercise 4: Q4 your own business question
+
+#Which product categories bring in the most revenue?
+
+#Bar chart because im comparing totals across categories
+
+categories = df.groupby("product_category")["revenue"].sum().reset_index()
+categories = categories.sort_values("revenue", ascending=True)
+
+plt.barh(categories["product_category"], categories["revenue"], color="purple")
+plt.title("Total Revenue by Product Category")
+plt.xlabel("Revenue ($)")
+plt.ylabel("Product Category")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.close()
+
+
+
+
+#Exercise 5: Seaborn version
+import seaborn as sns
+
+plt.figure()
+sns.barplot(data=totals, x="region", y="revenue")
+plt.title("Total Revenue by Region (Seaborn)")
+plt.xlabel("Region")
+plt.ylabel("Revenue ($)")
+plt.savefig("charts/q5_seaborn.png")
+plt.close()
+
+#Difference: Seaborns bars are a slightly darker blue, and I didn't have to set a color.
